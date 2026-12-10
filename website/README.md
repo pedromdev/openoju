@@ -71,3 +71,6 @@ endpoint; review before merging. Terminology lives in `i18n/glossary.json`.
 
 `.github/workflows/docs.yml` builds the site and deploys it to GitHub Pages on
 pushes to `main` that touch `website/`.
+
+The site is published at <https://pedromdev.github.io/openoju/> by the `Docs`
+workflow after every push to `main` that touches `website/`.
