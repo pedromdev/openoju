@@ -69,3 +69,9 @@ carrega sozinho. Para rodar o E2E contra um ambiente já provisionado:
 O CI não usa credenciais de nuvem: os jobs rodam com SQLite, Azurite e `kind`.
 `scripts/tests/test_ci_no_cloud_credentials.py` falha se algum workflow
 referenciar `AWS_*`, `ARM_*`, `GOOGLE_*`, `TF_VAR_mgc_*` ou comandos de login.
+
+## Documentation site
+
+The trilingual docs site (pt-BR, en, zh-CN) lives in `website/` and is published
+to GitHub Pages. See [`website/README.md`](website/README.md) for commands and
+content conventions.

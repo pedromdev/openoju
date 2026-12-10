@@ -1,0 +1,158 @@
+name: openoju-local
+
+# Ambiente local autocontido.
+#
+# Nada do host é montado: dados, mídia, Postgres e MinIO vivem em volumes
+# Docker nomeados. Use `make local-reset` para descartar tudo.
+#
+#   ./scripts/local-env.sh
+#   docker compose --env-file .env.local -f compose.local.yml up -d --build
+
+x-app-environment: &app-environment
+  OJU_DATA_DIR: /app/data
+  OJU_MEDIA_ROOT: /media
+  OJU_WATCH_DIR: /media/inbox
+  OJU_S3_INTERNAL_ENDPOINT: http://minio:9000
+  OJU_S3_CREATE_BUCKET: "true"
+  OJU_ENABLE_VAAPI: "false"
+  OJU_WATCH_ORG_SLUG: ""
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: openoju-local-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: openoju
+      POSTGRES_DB: openoju
+      POSTGRES_PASSWORD: ${OJU_POSTGRES_PASSWORD:?rode scripts/local-env.sh}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openoju -d openoju"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    stop_grace_period: 30s
+
+  minio:
+    # Fork mantido do MinIO com API S3 e CLI compatíveis.
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    container_name: openoju-local-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${OJU_S3_ACCESS_KEY:?rode scripts/local-env.sh}
+      MINIO_ROOT_PASSWORD: ${OJU_S3_SECRET_KEY:?rode scripts/local-env.sh}
+      MINIO_SERVER_URL: http://localhost:${OJU_LOCAL_MINIO_PORT:-9000}
+      MINIO_BROWSER: "off"
+    volumes:
+      - minio:/data
+    ports:
+      - "127.0.0.1:${OJU_LOCAL_MINIO_PORT:-9000}:9000"
+    networks:
+      - internal
+    stop_grace_period: 30s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: openoju:local
+    container_name: openoju-local-api
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000
+    env_file:
+      - .env.local
+    environment:
+      <<: *app-environment
+    ports:
+      - "127.0.0.1:${OJU_LOCAL_API_PORT:-8000}:8000"
+    volumes:
+      - data:/app/data
+      - media:/media
+    networks:
+      - internal
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    stop_grace_period: 30s
+
+  worker:
+    image: openoju:local
+    container_name: openoju-local-worker
+    restart: unless-stopped
+    command: ["python", "-m", "app.worker"]
+    env_file:
+      - .env.local
+    environment:
+      <<: *app-environment
+    volumes:
+      - data:/app/data
+      - media:/media
+    networks:
+      - internal
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    stop_grace_period: 30s
+
+  dispatcher:
+    image: openoju:local
+    container_name: openoju-local-dispatcher
+    restart: unless-stopped
+    command: ["python", "-m", "app.dispatcher"]
+    env_file:
+      - .env.local
+    environment:
+      <<: *app-environment
+    volumes:
+      - data:/app/data
+    networks:
+      - internal
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    stop_grace_period: 30s
+
+  maintenance:
+    image: openoju:local
+    container_name: openoju-local-maintenance
+    restart: unless-stopped
+    command: ["python", "-m", "app.maintenance"]
+    env_file:
+      - .env.local
+    environment:
+      <<: *app-environment
+    volumes:
+      - data:/app/data
+      - media:/media
+    networks:
+      - internal
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    stop_grace_period: 30s
+
+volumes:
+  postgres:
+  minio:
+  data:
+  media:
+
+networks:
+  internal:
+    driver: bridge

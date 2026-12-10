@@ -1,0 +1,62 @@
+---
+title: OpenOju
+description: Plataforma self-hosted e open-source para revisar eventos de movimentação de câmeras de segurança.
+template: splash
+hero:
+  tagline: Olhos abertos para o que a câmera viu.
+  image:
+    file: ../../assets/brand/logo-mark.svg
+    alt: OpenOju
+  actions:
+    - text: Começar agora
+      link: getting-started/quickstart/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/pedromdev/openoju
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+O OpenOju recebe vídeos de câmeras de segurança, analisa movimentação de forma
+assíncrona e entrega eventos revisáveis em uma UI. É multi-organização, com
+Postgres, SSO OIDC, API keys, MinIO/S3, webhooks assinados, retenção e fluxos
+LGPD/Marco Civil. Licença Apache-2.0.
+
+<CardGrid>
+  <LinkCard
+    title="Comece em 5 minutos"
+    description="Suba o Compose local, crie a organização e envie o primeiro vídeo."
+    href="getting-started/quickstart/"
+  />
+  <LinkCard
+    title="Entenda a análise"
+    description="MOG2, máscaras por perfil, histerese e revisão de eventos."
+    href="user-guide/events/"
+  />
+  <LinkCard
+    title="Coloque em produção"
+    description="Kubernetes, Helm, clouds suportadas e validação."
+    href="operations/kubernetes/"
+  />
+  <LinkCard
+    title="LGPD e Marco Civil"
+    description="Checklist, ROPA, RIPD, DPA e templates de privacidade."
+    href="security/overview/"
+  />
+</CardGrid>
+
+## Por que self-hosted
+
+- A mídia fica no seu object storage (MinIO/S3), com URLs assinadas.
+- Permissões são concedidas por grupos locais; claims do IdP não concedem acesso.
+- Toda rota de catálogo é escopada por organização e o isolamento cross-tenant
+  responde 404.
+- Retenção, legal hold e DSR são operáveis sem acesso manual ao banco.
+
+## Próximos passos
+
+- [Provisionamento em Kubernetes](provisioning/overview/)
+- [Referência de variáveis de ambiente](reference/environment/)
+- [Arquitetura](reference/architecture/)

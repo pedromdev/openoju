@@ -1,0 +1,23 @@
+:root {
+  --sl-color-accent-low: #064e3b;
+  --sl-color-accent: #34d399;
+  --sl-color-accent-high: #a7f3d0;
+  --sl-color-text-accent: #6ee7b7;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #d1fae5;
+  --sl-color-accent: #059669;
+  --sl-color-accent-high: #064e3b;
+  --sl-color-text-accent: #047857;
+}
+
+/* Screenshots come from the dark application UI; a subtle border keeps them
+   legible on the light theme without altering the image. */
+.sl-markdown-content img {
+  border-radius: 0.5rem;
+}
+
+.sl-markdown-content figure img {
+  border: 1px solid var(--sl-color-hairline);
+}

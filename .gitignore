@@ -8,6 +8,7 @@ frontend/dist/
 frontend/.angular/
 .playwright-mcp/
 .env
+.env.local
 *.log
 
 docker-compose.override.yml
@@ -21,3 +22,13 @@ crash.log
 
 # Credenciais locais de validação (nunca versionar)
 .secrets/
+
+# Docs site (Astro/Starlight)
+website/node_modules/
+website/dist/
+website/.astro/
+website/.vite/
+
+# Demo isolada de screenshots da documentação
+.env.demo
+scripts/screenshots/node_modules/

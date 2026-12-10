@@ -1,0 +1,62 @@
+---
+title: OpenOju
+description: Self-hosted, open-source review of motion events from security cameras.
+template: splash
+hero:
+  tagline: Open eyes on what the camera saw.
+  image:
+    file: ../../../assets/brand/logo-mark.svg
+    alt: OpenOju
+  actions:
+    - text: Get started
+      link: getting-started/quickstart/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/pedromdev/openoju
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+OpenOju receives video from security cameras, analyses motion asynchronously
+and delivers reviewable events in a UI. It is multi-tenant, with Postgres, OIDC
+SSO, API keys, MinIO/S3, signed webhooks, retention and LGPD/Brazilian Civil
+Rights Framework workflows. Apache-2.0 license.
+
+<CardGrid>
+  <LinkCard
+    title="Start in 5 minutes"
+    description="Run the local Compose stack, create the organization and upload your first video."
+    href="getting-started/quickstart/"
+  />
+  <LinkCard
+    title="Understand the analysis"
+    description="MOG2, per-profile masks, hysteresis and event review."
+    href="user-guide/events/"
+  />
+  <LinkCard
+    title="Go to production"
+    description="Kubernetes, Helm, supported clouds and validation."
+    href="operations/kubernetes/"
+  />
+  <LinkCard
+    title="LGPD and civil framework"
+    description="Checklist, ROPA, RIPD, DPA and privacy templates."
+    href="security/overview/"
+  />
+</CardGrid>
+
+## Why self-hosted
+
+- Media stays in your object storage (MinIO/S3), served through signed URLs.
+- Permissions come from local groups; IdP claims never grant access.
+- Every catalog route is organization-scoped and cross-tenant access returns
+  404.
+- Retention, legal hold and DSR are operable without manual database access.
+
+## Next steps
+
+- [Kubernetes provisioning](provisioning/overview/)
+- [Environment variable reference](reference/environment/)
+- [Architecture](reference/architecture/)

@@ -1,0 +1,39 @@
+# Overlay do Compose autocontido para a demo de screenshots.
+#
+# Roda o mesmo stack de compose.local.yml em um projeto isolado:
+#   docker compose -p openoju-demo \
+#     --env-file .env.demo \
+#     -f compose.local.yml -f compose.demo.yml up -d --build
+#
+# Imagem e containers têm nomes próprios para não colidir com openoju:local.
+
+services:
+  postgres:
+    container_name: openoju-demo-postgres
+
+  minio:
+    container_name: openoju-demo-minio
+
+  api:
+    image: openoju:demo
+    container_name: openoju-demo-api
+    env_file:
+      - .env.demo
+
+  worker:
+    image: openoju:demo
+    container_name: openoju-demo-worker
+    env_file:
+      - .env.demo
+
+  dispatcher:
+    image: openoju:demo
+    container_name: openoju-demo-dispatcher
+    env_file:
+      - .env.demo
+
+  maintenance:
+    image: openoju:demo
+    container_name: openoju-demo-maintenance
+    env_file:
+      - .env.demo

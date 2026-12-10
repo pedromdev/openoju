@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pedromdev.github.io/openoju/sitemap-index.xml

@@ -20,6 +20,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Site de documentação trilíngue (pt-BR, en, zh-CN) em Astro/Starlight,
+  publicado no GitHub Pages.
+- Pipeline de screenshots da documentação com demo isolada e mídia sintética
+  (`scripts/screenshots/`).
 - Identidade visual: símbolo, favicon, ícones PWA, og-image e social preview.
 - `docs/branding.md` e `scripts/brand-assets.sh`.
 - Provisionamento em Kubernetes: chart endurecido (PDB, NetworkPolicy,
@@ -84,6 +88,8 @@ All notable changes to this project are documented here. The format follows
 - Angular login/setup/invite, auth guard, CSRF interceptor, org switcher, administration UI, public privacy form and i18n toggle.
 - Video deletion (single and bulk) with S3/local artifact cleanup, legal-hold and running-job guards, audit/access logs and a dedicated `videos.manage` permission.
 - Helm chart, backup/upgrade guides, multi-architecture CI and SBOM.
+- Autocontained local Compose with named volumes, no host bind mounts.
+- AWS internal preset without ingress, with S3 CORS for local port-forward.
 
 ### Changed
 

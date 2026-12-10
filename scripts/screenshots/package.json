@@ -1,0 +1,12 @@
+{
+  "name": "openoju-screenshots",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

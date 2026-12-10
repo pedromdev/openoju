@@ -5,8 +5,11 @@ ENV ?= dev
 HELM ?= helm
 
 .PHONY: install api worker ui test e2e sample build-ui docker-build docker-up docker-down docker-logs migrate revision \
+	local-env local-up local-down local-reset local-logs \
 	cloud-setup cloud-check cloud-env cloud-e2e \
-	provision-init provision-doctor provision-plan provision-apply helm-lint helm-template test-provision
+	provision-init provision-doctor provision-plan provision-apply helm-lint helm-template test-provision \
+	docs-install docs-dev docs-build docs-check \
+	screens-up screens-down screens-seed screens-capture
 
 install:
 	python3 -m venv .venv
@@ -53,6 +56,22 @@ docker-down:
 docker-logs:
 	docker compose logs -f --tail=100
 
+# Ambiente local autocontido (volumes nomeados, sem bind mounts do host)
+local-env:
+	./scripts/local-env.sh
+
+local-up: local-env
+	docker compose --env-file .env.local -f compose.local.yml up -d --build
+
+local-down:
+	docker compose --env-file .env.local -f compose.local.yml down
+
+local-reset: local-env
+	docker compose --env-file .env.local -f compose.local.yml down -v
+
+local-logs:
+	docker compose --env-file .env.local -f compose.local.yml logs -f --tail=100
+
 # Provisionamento em Kubernetes (local, on-prem ou nuvem)
 e2e:
 	$(PY) scripts/e2e.py --token "$(TOKEN)" --video $(VIDEO)
@@ -87,3 +106,29 @@ cloud-env:
 
 cloud-e2e:
 	./scripts/cloud-e2e.sh $(CLOUD) $(ENV)
+
+# Documentação (GitHub Pages)
+docs-install:
+	cd website && npm ci
+
+docs-dev:
+	cd website && npm run dev
+
+docs-check:
+	cd website && npm run check
+
+docs-build:
+	cd website && npm run build
+
+# Demo isolada para screenshots da documentação (mídia sintética)
+screens-up:
+	./scripts/screenshots/demo_up.sh
+
+screens-down:
+	./scripts/screenshots/demo_down.sh
+
+screens-seed:
+	python3 scripts/screenshots/seed.py
+
+screens-capture:
+	cd scripts/screenshots && node capture.mjs

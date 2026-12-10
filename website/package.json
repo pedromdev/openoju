@@ -1,0 +1,25 @@
+{
+  "name": "openoju-docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "i18n:status": "python3 ../scripts/i18n/status.py",
+    "i18n:draft": "python3 ../scripts/i18n/translate.py"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.5.0",
+    "starlight-links-validator": "0.27.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "~6.0.2"
+  }
+}

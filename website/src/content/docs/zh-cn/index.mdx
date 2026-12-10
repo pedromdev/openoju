@@ -1,0 +1,60 @@
+---
+title: OpenOju
+description: 自托管、开源的安防摄像头移动事件复核平台。
+template: splash
+hero:
+  tagline: 洞悉摄像头所见。
+  image:
+    file: ../../../assets/brand/logo-mark.svg
+    alt: OpenOju
+  actions:
+    - text: 快速开始
+      link: getting-started/quickstart/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/pedromdev/openoju
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+OpenOju 接收安防摄像头视频，异步分析移动并交付可在界面中复核的事件。平台支持
+多组织、Postgres、OIDC SSO、API 密钥、MinIO/S3、签名 Webhook、保留策略以及
+LGPD/巴西互联网民法流程。采用 Apache-2.0 许可。
+
+<CardGrid>
+  <LinkCard
+    title="5 分钟快速开始"
+    description="启动本地 Compose 环境，创建组织并上传第一个视频。"
+    href="getting-started/quickstart/"
+  />
+  <LinkCard
+    title="了解分析流程"
+    description="MOG2、按摄像头配置的遮罩、迟滞与事件复核。"
+    href="user-guide/events/"
+  />
+  <LinkCard
+    title="部署到生产"
+    description="Kubernetes、Helm、支持的云平台与验证。"
+    href="operations/kubernetes/"
+  />
+  <LinkCard
+    title="LGPD 与巴西互联网民法"
+    description="检查清单、ROPA、RIPD、DPA 与隐私模板。"
+    href="security/overview/"
+  />
+</CardGrid>
+
+## 为什么选择自托管
+
+- 媒体保留在您自己的对象存储（MinIO/S3）中，通过签名 URL 提供访问。
+- 权限来自本地组；IdP 声明不会授予任何权限。
+- 所有目录路由都按组织隔离，跨租户访问返回 404。
+- 保留、法律保留和 DSR 无需手动访问数据库即可操作。
+
+## 下一步
+
+- [Kubernetes 配置](provisioning/overview/)
+- [环境变量参考](reference/environment/)
+- [架构](reference/architecture/)

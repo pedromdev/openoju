@@ -4,6 +4,11 @@
 
 <p align="center"><strong>Olhos abertos para o que a câmera viu.</strong></p>
 
+<p align="center">
+  <a href="https://pedromdev.github.io/openoju/">Documentação</a> ·
+  <a href="https://github.com/pedromdev/openoju/releases">Releases</a>
+</p>
+
 Plataforma self-hosted e open-source para receber vídeos de câmeras de segurança,
 analisar movimentação de forma assíncrona e revisar eventos em uma UI.
 
@@ -12,6 +17,19 @@ webhooks assinados, retenção e fluxos LGPD/Marco Civil. Licença Apache-2.0.
 
 > **Sobre o nome** — *Ojú* é uma palavra iorubá para “olhos” ou “face”. O nome é
 > uma referência cultural à ideia de observação atenta.
+
+## Documentação
+
+O site trilíngue (pt-BR, en, zh-CN) fica em
+[`pedromdev.github.io/openoju`](https://pedromdev.github.io/openoju/). A fonte
+está em [`website/`](website/) e o conteúdo é escrito em Markdown.
+
+| Comando | Função |
+|---|---|
+| `make docs-install` | instala as dependências do site |
+| `make docs-dev` | preview local com hot reload |
+| `make docs-check` | checagem de tipos e links |
+| `make docs-build` | build de produção |
 
 ## Como rodar
 
@@ -205,6 +223,12 @@ curl -s http://127.0.0.1:8000/api/v1/auth/setup \
 ```
 
 ## Docker
+
+Para desenvolvimento local sem tocar no filesystem do host, use o Compose
+autocontido com volumes nomeados: [`docs/local-compose.md`](docs/local-compose.md).
+
+O `docker-compose.yml` da raiz continua sendo o ambiente de desenvolvimento com
+bind mounts; produção usa Kubernetes.
 
 ```bash
 docker compose up -d --build
